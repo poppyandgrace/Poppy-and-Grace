@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poppy and Grace Boutique</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      background-color: #FAF9F6; /* soft ivory background */
+      color: #444;
+    }
+    header {
+      background: #FAF9F6 url('floral_header.png') no-repeat top left; /* ivory base with floral */
+      background-size: 200px auto;
+      text-align: center;
+      padding: 3rem 1rem 4rem 1rem;
+      border-bottom: 3px solid #CBA135; /* gold accent */
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      background: url('floral_corner.png') no-repeat bottom right;
+      background-size: contain;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    header img {
+      max-width: 220px;
+    }
+    header h1 {
+      color: #CBA135; /* gold */
+      font-size: 2.5rem;
+      margin: 0.75rem 0;
+      font-style: italic;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      margin: 0.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-family: 'Playfair Display', serif;
+      transition: all 0.3s ease;
+      background: #4CA7A7; /* teal accent */
+      color: #fff;
+      border: none;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    .btn:hover {
+      background: #CBA135; /* gold hover */
+      color: #fff;
+    }
+    section {
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+    h2 {
+      color: #CBA135; /* gold headings */
+      border-bottom: 2px solid #F8C8DC; /* blush underline */
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    p { color: #555; line-height: 1.6; }
+    .featured {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .featured div {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #CBA135; /* gold border */
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .featured img {
+      width: 100%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .featured div:hover img { transform: scale(1.07); }
+    .featured span {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(248, 200, 220, 0.95); /* blush overlay */
+      color: #444;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 0.75rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .about {
+      background: #FFF5F8; /* pale blush */
+      border-top: 2px solid #CBA135;
+      border-bottom: 2px solid #CBA135;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #555;
+    }
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 1.5rem;
+      padding: 1rem;
+    }
+    .carousel div {
+      min-width: 220px;
+      background: #4CA7A7; /* teal */
+      border-radius: 14px;
+      padding: 1.5rem;
+      color: #fff;
+      border: 2px solid #CBA135;
+      font-family: 'Playfair Display', serif;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .newsletter {
+      background: #F8C8DC; /* blush */
+      padding: 3rem 1rem;
+      border-top: 2px solid #CBA135;
+      font-family: 'Playfair Display', serif;
+    }
+    .newsletter h2 { color: #CBA135; }
+    .newsletter input {
+      padding: 0.75rem;
+      border: 1px solid #CBA135;
+      border-radius: 8px;
+      width: 260px;
+      max-width: 80%;
+      font-size: 1rem;
+      color: #555;
+    }
+    .newsletter button {
+      padding: 0.75rem 1.25rem;
+      margin-left: 0.5rem;
+      background: #4CA7A7; /* teal */
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+      transition: all 0.3s ease;
+    }
+    .newsletter button:hover {
+      background: #CBA135; /* gold hover */
+    }
+    footer {
+      background: #FAF9F6 url('floral_footer.png') no-repeat bottom right;
+      background-size: 200px auto;
+      color: #444;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      border-top: 2px solid #CBA135;
+      font-family: 'Playfair Display', serif;
+      position: relative;
+    }
+    footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200px;
+      height: 200px;
+      background: url('floral_corner.png') no-repeat top left;
+      background-size: contain;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    footer a {
+      color: #4CA7A7; /* teal links */
+      text-decoration: none;
+      margin: 0 0.75rem;
+      transition: color 0.3s ease;
+    }
+    footer a:hover { color: #CBA135; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <img src="poppy_grace_logo.png" alt="Poppy and Grace Boutique Logo" />
+    <h1>Timeless Style with Southern Charm</h1>
+    <a href="#shop" class="btn">Shop Now</a>
+    <a href="#new" class="btn">New Arrivals</a>
+  </header>
+
+  <section id="featured">
+    <h2>Featured Collections</h2>
+    <div class="featured">
+      <div>
+        <img src="collection1.jpg" alt="Dresses" />
+        <span>Shop Dresses</span>
+      </div>
+      <div>
+        <img src="collection2.jpg" alt="Children's" />
+        <span>Shop Children</span>
+      </div>
+      <div>
+        <img src="collection3.jpg" alt="Accessories" />
+        <span>Shop Accessories</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>About Us</h2>
+    <p>At Poppy and Grace Boutique, we believe in elegance, femininity, and charm. Our hand-picked collections bring sophistication and comfort to women and children alike.</p>
+    <a href="#about" class="btn">Learn More</a>
+  </section>
+
+  <section id="new">
+    <h2>New Arrivals</h2>
+    <div class="carousel">
+      <div>Item 1</div>
+      <div>Item 2</div>
+      <div>Item 3</div>
+      <div>Item 4</div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <h2>Stay in Bloom with Us</h2>
+    <form>
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <footer>
+    <img src="poppy_grace_logo.png" alt="Poppy and Grace Logo" style="max-width:100px;" />
+    <p>poppyandgraceboutique@gmail.com | 251.581.6992</p>
+    <p><a href="https://www.poppyandgraceboutique.com">www.poppyandgraceboutique.com</a></p>
+    <div>
+      <a href="#">Facebook</a> |
+      <a href="#">Instagram</a> |
+      <a href="#">Pinterest</a>
+    </div>
+  </footer>
+</body>
+</html>
